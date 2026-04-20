@@ -1,0 +1,14 @@
+/Users/stevenirvin/engineering/code/claude-code-2/target/release/deps/serde-4670ecacbe15ea08.d: /Users/stevenirvin/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde-1.0.228/src/lib.rs /Users/stevenirvin/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde-1.0.228/src/integer128.rs /Users/stevenirvin/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde-1.0.228/src/private/mod.rs /Users/stevenirvin/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde-1.0.228/src/private/de.rs /Users/stevenirvin/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde-1.0.228/src/private/ser.rs /Users/stevenirvin/engineering/code/claude-code-2/target/release/build/serde-247e11c438cc71ea/out/private.rs
+
+/Users/stevenirvin/engineering/code/claude-code-2/target/release/deps/libserde-4670ecacbe15ea08.rlib: /Users/stevenirvin/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde-1.0.228/src/lib.rs /Users/stevenirvin/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde-1.0.228/src/integer128.rs /Users/stevenirvin/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde-1.0.228/src/private/mod.rs /Users/stevenirvin/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde-1.0.228/src/private/de.rs /Users/stevenirvin/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde-1.0.228/src/private/ser.rs /Users/stevenirvin/engineering/code/claude-code-2/target/release/build/serde-247e11c438cc71ea/out/private.rs
+
+/Users/stevenirvin/engineering/code/claude-code-2/target/release/deps/libserde-4670ecacbe15ea08.rmeta: /Users/stevenirvin/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde-1.0.228/src/lib.rs /Users/stevenirvin/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde-1.0.228/src/integer128.rs /Users/stevenirvin/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde-1.0.228/src/private/mod.rs /Users/stevenirvin/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde-1.0.228/src/private/de.rs /Users/stevenirvin/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde-1.0.228/src/private/ser.rs /Users/stevenirvin/engineering/code/claude-code-2/target/release/build/serde-247e11c438cc71ea/out/private.rs
+
+/Users/stevenirvin/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde-1.0.228/src/lib.rs:
+/Users/stevenirvin/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde-1.0.228/src/integer128.rs:
+/Users/stevenirvin/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde-1.0.228/src/private/mod.rs:
+/Users/stevenirvin/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde-1.0.228/src/private/de.rs:
+/Users/stevenirvin/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde-1.0.228/src/private/ser.rs:
+/Users/stevenirvin/engineering/code/claude-code-2/target/release/build/serde-247e11c438cc71ea/out/private.rs:
+
+# env-dep:OUT_DIR=/Users/stevenirvin/engineering/code/claude-code-2/target/release/build/serde-247e11c438cc71ea/out

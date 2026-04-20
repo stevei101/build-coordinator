@@ -1,0 +1,142 @@
+════════════════════════════════════════════════════════════════════════
+                    MULTI-AGENT BUILD QUICK REFERENCE
+════════════════════════════════════════════════════════════════════════
+
+PROJECT: data-fabric (Rust + Cloudflare Workers)
+LOCATION: ~/engineering/code/data-fabric/
+BUILD SYSTEM: Nix + Shared Cache
+
+════════════════════════════════════════════════════════════════════════
+                            BUILD COMMANDS
+════════════════════════════════════════════════════════════════════════
+
+1. LOCAL BUILD (on current machine only)
+   ──────────────────────────────────────────────────────────────────
+   ./multi-agent-build.sh local ~/engineering/code/data-fabric release
+
+   → Builds on Pluto or aivcs (wherever agent is running)
+   → Uses Nix cache tier 1 (if aivcs) or tier 2 (if Pluto)
+   → Output: ./result/
+
+
+2. REMOTE BUILD (trigger build on other machine via SSH)
+   ──────────────────────────────────────────────────────────────────
+   From Pluto:
+   ./multi-agent-build.sh remote aivcs.local ~/engineering/code/data-fabric release
+
+   From aivcs:
+   ./multi-agent-build.sh remote 192.168.1.68 ~/engineering/code/data-fabric release
+
+   → SSH into remote machine
+   → Runs Nix build there
+   → Returns when complete
+
+
+3. PARALLEL BUILD (simultaneous builds on both machines)
+   ──────────────────────────────────────────────────────────────────
+   ./multi-agent-build.sh parallel ~/engineering/code/data-fabric release
+
+   → BEST OPTION: Use this for coordinated agent work
+   → Builds on local machine + remote machine simultaneously
+   → Waits for both to complete
+   → Fails if either build fails
+   → Optimal for multi-agent collab
+
+
+════════════════════════════════════════════════════════════════════════
+                         BUILD TYPES (Nix)
+════════════════════════════════════════════════════════════════════════
+
+release    (default) - Optimized production build (LTO, strip, codegen=1)
+debug      - Unoptimized, debug symbols
+
+
+════════════════════════════════════════════════════════════════════════
+                     INFRASTRUCTURE CHECKS
+════════════════════════════════════════════════════════════════════════
+
+Check system health before building:
+
+./multi-agent-build.sh status
+
+Expected output:
+  Current machine: [Pluto or aivcs]
+  Thunderbolt connectivity: OK
+  SSH to aivcs: OK
+
+
+════════════════════════════════════════════════════════════════════════
+                         NISH CACHE HIERARCHY
+════════════════════════════════════════════════════════════════════════
+
+Tier 1 (Local):    http://localhost:3000          [aivcs.local ONLY]
+Tier 2 (Remote):   https://nix-cache.stevedores.org
+Tier 3 (Fallback): https://cache.nixos.org
+
+Auto-selected by build script. No configuration needed.
+
+
+════════════════════════════════════════════════════════════════════════
+                        TYPICAL AGENT WORKFLOW
+════════════════════════════════════════════════════════════════════════
+
+When co-building with other agents:
+
+  1. Edit code on either Pluto or aivcs
+  2. Trigger: ./multi-agent-build.sh parallel ~/engineering/code/data-fabric release
+  3. Wait for both machines to build (sub-1ms Thunderbolt latency)
+  4. Test on either machine (both have artifacts now)
+  5. Proceed to data-fabric orchestration (APIs on port 5000/7000)
+
+
+════════════════════════════════════════════════════════════════════════
+                            TROUBLESHOOTING
+════════════════════════════════════════════════════════════════════════
+
+SSH not working?
+  ssh -i ~/.ssh/id_ed25519 aivcs@aivcs.local "echo OK"
+
+Cache not responding?
+  curl -I https://nix-cache.stevedores.org
+
+Thunderbolt not responding?
+  ping 169.254.201.85
+
+Nix build fails?
+  nix build .#release -vvv  (verbose output)
+
+
+════════════════════════════════════════════════════════════════════════
+                          DOCUMENTATION
+════════════════════════════════════════════════════════════════════════
+
+Full setup guide:
+  MULTI_AGENT_BUILD_SETUP.md
+
+Data fabric docs (on aivcs):
+  ~/engineering/code/data-fabric/docs/ARCHITECTURE.md
+  ~/engineering/code/data-fabric/docs/MISSION_PLAN.md
+
+Production Dashboard:
+  https://dash.cloudflare.com/f1be33af27cf878e2e81cb29a0d886f7/workers/services/view/data-fabric-worker/production
+  → Service: data-fabric-worker
+  → Build → Deploy → Monitor all in one place
+
+
+════════════════════════════════════════════════════════════════════════
+                          MACHINES & ADDRESSES
+════════════════════════════════════════════════════════════════════════
+
+PLUTO.local
+  SSH User:     stevenirvin
+  Network:      192.168.1.68
+  Thunderbolt:  169.254.1.1
+
+AIVCS.local
+  SSH User:     aivcs
+  Network:      192.168.1.67
+  Thunderbolt:  169.254.201.85
+  Latency:      <1ms (0.63-0.84ms observed)
+
+
+════════════════════════════════════════════════════════════════════════
